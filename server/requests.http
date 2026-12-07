@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:3000/api
+@token = PASTE_JWT_HERE
+@roomId = PASTE_MONGODB_ROOM_ID_HERE
+
+### Register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "nickname": "3unk",
+  "email": "3unk@example.com",
+  "password": "change-me-123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "3unk@example.com",
+  "password": "change-me-123"
+}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List rooms
+GET {{baseUrl}}/rooms
+
+### Create room (requires login)
+POST {{baseUrl}}/rooms
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "FunnyRoom",
+  "maxPlayers": 4,
+  "mode": "classic",
+  "description": "Тестовая комната"
+}
+
+### Update own room
+PUT {{baseUrl}}/rooms/{{roomId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "FunnyRoom Updated"
+}
+
+### Delete own room
+DELETE {{baseUrl}}/rooms/{{roomId}}
+Authorization: Bearer {{token}}
